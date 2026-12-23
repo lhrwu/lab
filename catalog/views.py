@@ -3,7 +3,7 @@
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, render
 
-from .models import Category, Product, Review, Store
+from .models import Category, Product, Review, Store, with_list_data
 
 
 def category_nav():
@@ -33,7 +33,7 @@ def product_list(request):
         selected = get_object_or_404(Category, slug=slug)
         products = products.filter(category=selected)
     context = {
-        "products": products,
+        "products": with_list_data(products),
         "categories": category_nav(),
         "selected": selected,
     }
