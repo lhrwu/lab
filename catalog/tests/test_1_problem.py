@@ -17,7 +17,8 @@ class QueryCountTest(TestCase):
         self.assertEqual(len(read_rows(response.content)), expected_rows, f"목록은 {expected_rows}줄이어야 한다")
         return len(captured)
 
-    # 목록을 여는 쿼리 수가 상품 수와 무관하다
+    # 기능: 목록을 여는 쿼리 수가 상품 수와 무관하다 (G1) · F-CATALOG-009 · T-CATALOG-009-REG-001
+    # 경우: 상품 5개와 25개로 /products/ 열기 → 쿼리 수가 같고 8개 이하
     def test_g1_query_count_independent_of_products(self):
         category = make_category("대량", "bulk", display_order=1)
         stores = [make_store(), make_store(), make_store(is_open=False)]
